@@ -1,0 +1,16 @@
+{
+    "math_1": {
+        "questions": [
+            {
+                "prompt": "What is 1 + 1?",
+                "options": {
+                    "A": -2,
+                    "B": 2,
+                    "C": 3,
+                    "D": 0
+                },
+                "answer": "A"
+            }
+        ]
+    }
+}
