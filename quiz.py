@@ -140,7 +140,7 @@ def take_quiz(name: str) -> None:
     questions_correct: list[bool] = []
 
     for question in questions:
-        print("\n" + question.prompt)
+        print("\n" + question.prompt + ("(y/n)" if isinstance(question, BoolQuestion) else ""))
 
         if isinstance(question, ChoiceQuestion):
             question.display_answer_choices()
