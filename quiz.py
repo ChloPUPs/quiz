@@ -40,9 +40,9 @@ class BoolQuestion(Question):
 
     def is_correct(self, guess: str) -> bool:
         match guess:
-            case "yes" | "true":
+            case "yes" | "true" | "y":
                 return True
-            case "no" | "false":
+            case "no" | "false" | "n":
                 return False
             case _:
                 raise ValueError("Invalid answer")
