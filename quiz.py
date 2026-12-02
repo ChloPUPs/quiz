@@ -23,8 +23,14 @@ class ChoiceQuestion(Question):
 
     def display_answer_choices(self) -> None:
         choices = self.options
-        for choice, label in choices:
-            print(f"{choice} {label}")
+
+        output = ""
+        for choice, label in choices.items():
+            output += f"{choice}: {label}  "
+
+        output = output.strip()
+
+        print(output)
 
 
 class BoolQuestion(Question):
@@ -53,7 +59,24 @@ class ManualQuestion(Question):
 
 class Quiz:
     def __init__(self, data: dict) -> None:
-        self._questions: list[Question] = data["questions"]
+        self._questions: list[Question] = []
+        for question in data["questions"]:
+            if question["type"] == "choice":
+                self._questions.append(ChoiceQuestion(
+                        question["prompt"],
+                        question["options"],
+                        question["answer"],
+                        ))
+            elif question["type"] == "bool":
+                self._questions.append(BoolQuestion(
+                        question["prompt"],
+                        question["answer"],
+                        ))
+            elif question["type"] == "manual":
+                self._questions.append(ManualQuestion(
+                        question["prompt"],
+                        question["answer"],
+                        ))
 
     def get_questions_mixed(self) -> list[Question]:
         questions_to_add = self._questions
@@ -61,7 +84,7 @@ class Quiz:
 
         import random
 
-        for _ in enumerate(questions_to_add):
+        for _ in range(len(self._questions)):
             choice_index = random.randrange(0, len(questions_to_add))
             randomized_questions.append(questions_to_add[choice_index])
             del questions_to_add[choice_index]
@@ -117,7 +140,7 @@ def take_quiz(name: str) -> None:
     questions_correct: list[bool] = []
 
     for question in questions:
-        print(question.prompt)
+        print("\n" + question.prompt)
 
         if isinstance(question, ChoiceQuestion):
             question.display_answer_choices()
@@ -141,15 +164,22 @@ def load_quiz(name: str) -> Quiz:
     with open(QUIZ_FILE_PATH) as quiz_file:
         quiz_file_data = json.load(quiz_file)
 
-    return Quiz(quiz_file_data)
+    return Quiz(quiz_file_data[name])
 
 
 def display_available_quizes() -> None:
-    pass
+    import json
+
+    with open(QUIZ_FILE_PATH) as quiz_file:
+        quiz_file_data = json.load(quiz_file)
+
+    for quiz_name in quiz_file_data.keys():
+        print(quiz_name)
 
 
 if __name__ == "__main__":
-    print("What quiz would you like to take?")
+    print("What quiz would you like to take?\n")
+    print("Choices")
     display_available_quizes()
     choice = input("> ")
     take_quiz(choice)
