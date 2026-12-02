@@ -69,9 +69,52 @@ class Quiz:
         return randomized_questions
 
 
+def get_letter_grade(score: float) -> str:
+    if score >= 100:
+        return "S"
+    elif score >= 97:
+        return "A+"
+    elif score >= 93:
+        return "A"
+    elif score >= 90:
+        return "A-"
+    elif score >= 87:
+        return "B+"
+    elif score >= 83:
+        return "B"
+    elif score >= 80:
+        return "B-"
+    elif score >= 77:
+        return "C+"
+    elif score >= 73:
+        return "C"
+    elif score >= 70:
+        return "C-"
+    elif score >= 67: # Six seven
+        return "D+"
+    elif score >= 63:
+        return "D"
+    elif score >= 60:
+        return "D-"
+    elif score >= 57:
+        return "F+"
+    elif score >= 53:
+        return "F"
+    elif score >= 50:
+        return "F-"
+    elif score >= 40:
+        return "Super F+"
+    elif score > 0:
+        return "Super F"
+    else:
+        return "Super F-"
+
+
 def take_quiz(name: str) -> None:
     quiz = load_quiz(name)
     questions = quiz.get_questions_mixed()
+
+    questions_correct: list[bool] = []
 
     for question in questions:
         print(question.prompt)
@@ -81,8 +124,15 @@ def take_quiz(name: str) -> None:
 
         guess = input("> ")
 
-        if question.is_correct(guess):
-            pass
+        questions_correct.append(question.is_correct(guess))
+
+    # Score out of 100
+    score = (questions_correct.count(True) / len(questions_correct)) * 100
+
+    print("Score:", score)
+
+    grade = get_letter_grade(score)
+    print("Grade:", grade)
 
 
 def load_quiz(name: str) -> Quiz:
@@ -102,3 +152,4 @@ if __name__ == "__main__":
     print("What quiz would you like to take?")
     display_available_quizes()
     choice = input("> ")
+    take_quiz(choice)
