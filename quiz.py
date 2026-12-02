@@ -19,7 +19,7 @@ class ChoiceQuestion(Question):
         self.answer: str = answer
 
     def is_correct(self, guess: str) -> bool:
-        return guess == self.answer
+        return guess.lower() == self.answer.lower()
 
     def display_answer_choices(self) -> None:
         choices = self.options
@@ -39,7 +39,7 @@ class BoolQuestion(Question):
         self.answer: bool = answer
 
     def is_correct(self, guess: str) -> bool:
-        match guess:
+        match guess.lower():
             case "yes" | "true" | "y":
                 return True
             case "no" | "false" | "n":
@@ -54,7 +54,7 @@ class ManualQuestion(Question):
         self.answer: str = answer
 
     def is_correct(self, guess: str) -> bool:
-        return guess == self.answer
+        return guess.lower() == self.answer.lower()
 
 
 class Quiz:
